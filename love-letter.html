@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Love Letter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#211329;color:#ffe6ee;font-family:ui-monospace,Consolas,monospace;overflow-x:hidden}
+main{position:relative;width:min(100%,760px);padding:38px 18px 30px;text-align:center;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 42%,#603047 0%,#35203d 44%,#211329 78%)}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#ff9bb7;margin:0 0 12px}
+h1{font-size:clamp(25px,6vw,46px);letter-spacing:-.06em;margin:0;color:#fff0f4;text-shadow:3px 3px #a34e71}
+.scene{position:relative;width:min(100%,520px);height:clamp(340px,83vw,440px);margin:12px auto 0;}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.spark{position:absolute;width:4px;height:4px;background:#ff9fbc;box-shadow:4px 0 #ff9fbc,-4px 0 #ff9fbc,0 4px #ff9fbc,0 -4px #ff9fbc;animation:twinkle 2.8s infinite alternate steps(2,end)}
+@keyframes twinkle{0%,30%{opacity:.2;transform:scale(.7)}75%,100%{opacity:.9;transform:scale(1.15)}}
+.letterbox{position:absolute;left:8%;width:84%;height:47%;bottom:10%;filter:drop-shadow(0 10px 0 #160e20);}
+.back,.front,.flap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}
+.back{z-index:0}.front{z-index:3;pointer-events:none}
+.flap{z-index:4;transform-origin:50% 0%;transition:transform .65s steps(8,end),opacity .1s .32s;pointer-events:none}
+.open .flap{transform:scaleY(-1);opacity:0}
+.paper{position:absolute;z-index:2;left:11%;width:78%;height:91%;bottom:5%;background:#fff0d8;color:#67364b;border:4px solid #d68a88;box-shadow:inset 0 0 0 4px #ffe1bc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;transition:transform .8s .25s steps(12,end);overflow:hidden}
+.paper strong{font-size:clamp(17px,4vw,26px);color:#a63b61;line-height:1.2}
+.paper p{font-size:clamp(12px,2.9vw,16px);line-height:1.45;margin:8px 0 0;opacity:0;transition:opacity .15s .85s}
+.open .paper{transform:translateY(-73%)}.open .paper p{opacity:1}
+.seal{position:absolute;z-index:5;left:50%;top:44%;transform:translate(-50%,-50%);border:0;background:none;padding:10px;cursor:pointer;transition:opacity .15s;filter:drop-shadow(0 4px 0 #8b3158);touch-action:manipulation}
+.seal svg{display:block;width:clamp(42px,12vw,68px);height:auto;shape-rendering:crispEdges;animation:beat 1.8s infinite steps(2,end)}
+.seal:hover svg,.seal:focus-visible svg{animation:none;transform:scale(1.12)}
+.seal:focus-visible,.reset:focus-visible{outline:3px solid #fff0d8;outline-offset:4px}
+.open .seal{opacity:0;pointer-events:none}
+@keyframes beat{0%,38%,100%{transform:scale(1)}18%{transform:scale(1.09)}55%{transform:scale(1.04)}}
+.hint{font-size:13px;color:#ffc2d3;margin:0;min-height:22px}
+.reset{margin-top:15px;padding:10px 18px;border:2px solid #f795b4;background:#44263e;color:#ffe6ee;font:inherit;font-size:13px;cursor:pointer;box-shadow:3px 3px #140d1b}
+.reset[hidden]{display:none}
+.burst{position:absolute;left:50%;top:56%;z-index:6;pointer-events:none}
+.particle{position:absolute;width:7px;height:7px;background:var(--c);opacity:0}
+.open .particle{animation:fly 1s .15s both steps(10,end)}
+@keyframes fly{0%{opacity:1;transform:translate(0,0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="card">
+<p class="eyebrow">♥ &nbsp; SPECIAL DELIVERY &nbsp; ♥</p>
+<h1>Love Letter</h1>
+<div class="scene">
+<div class="stars" aria-hidden="true" id="stars"></div>
+<div class="letterbox">
+<svg class="back" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#9c4168" d="M8 0H312V5H320V142H312V150H8V145H0V8H8Z"/><path fill="#e87599" d="M8 5H312V140H8Z"/></svg>
+<div class="paper" id="note" aria-hidden="true"><strong>Dear you,</strong><p>You make my heart do a little happy dance.<br>Always yours ♥</p></div>
+<svg class="front" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#ad4f75" d="M0 8H8V16H20V25H34V34H48V43H62V52H76V61H90V70H104V79H118V88H202V79H216V70H230V61H244V52H258V43H272V34H286V25H300V16H312V8H320V142H312V150H8V145H0Z"/>
+<path fill="#f795af" d="M4 20H16V29H30V38H44V47H58V56H72V65H86V74H100V83H114V92H206V83H220V74H234V65H248V56H262V47H276V38H290V29H304V20H316V139H304V145H12V140H4Z"/>
+<path fill="#d66b91" d="M8 134H22V126H36V118H50V110H64V102H78V94H92V86H106V80H120V86H108V94H94V102H80V110H66V118H52V126H38V134H24V140H8ZM312 134H298V126H284V118H270V110H256V102H242V94H228V86H214V80H200V86H212V94H226V102H240V110H254V118H268V126H282V134H296V140H312Z"/>
+</svg>
+<svg class="flap" viewBox="0 0 320 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#a94b70" d="M8 0H312V7H320V15H306V25H290V35H274V45H258V55H242V65H226V75H210V85H194V95H178V105H142V100H126V90H110V80H94V70H78V60H62V50H46V40H30V30H14V20H0V8H8Z"/><path fill="#ffadc2" d="M8 4H312V12H300V21H284V31H268V41H252V51H236V61H220V71H204V81H188V91H172V99H148V94H132V84H116V74H100V64H84V54H68V44H52V34H36V24H20V14H8Z"/></svg>
+<button class="seal" id="seal" aria-label="Open love letter" aria-controls="note" aria-expanded="false"><svg viewBox="0 0 17 15" aria-hidden="true"><path fill="#a72e58" d="M2 1H6V2H7V3H10V2H11V1H15V2H16V3H17V8H16V9H15V10H14V11H13V12H12V13H11V14H10V15H7V14H6V13H5V12H4V11H3V10H2V9H1V8H0V3H1V2H2Z"/><path fill="#ff4e86" d="M2 2H6V3H7V4H8V5H9V4H10V3H11V2H15V3H16V7H15V8H14V9H13V10H12V11H11V12H10V13H7V12H6V11H5V10H4V9H3V8H2V7H1V4H2Z"/><path fill="#ffd1df" d="M3 3H6V4H4V6H2V4H3Z"/></svg></button>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+</div>
+<p class="hint" id="hint" aria-live="polite">Click the heart seal to open</p>
+<button class="reset" id="reset" hidden>Fold letter ↺</button>
+</main>
+<script>
+const card=document.getElementById('card'), seal=document.getElementById('seal'), reset=document.getElementById('reset'), note=document.getElementById('note'), hint=document.getElementById('hint');
+const stars=document.getElementById('stars');
+for(let i=0;i<20;i++){const s=document.createElement('i');s.className='spark';s.style.left=((i*37+7)%97)+'%';s.style.top=((i*23+5)%89)+'%';s.style.animationDelay=-(i%7)*.4+'s';stars.append(s)}
+const burst=document.getElementById('burst');
+for(let i=0;i<24;i++){const p=document.createElement('i'),a=i*Math.PI*2/24,r=75+(i%4)*23;p.className='particle';p.style.setProperty('--x',Math.cos(a)*r+'px');p.style.setProperty('--y',Math.sin(a)*r-45+'px');p.style.setProperty('--c',['#ff5a91','#ffb3c9','#ffe0a5'][i%3]);burst.append(p)}
+seal.addEventListener('click',()=>{card.classList.add('open');seal.setAttribute('aria-expanded','true');seal.tabIndex=-1;note.setAttribute('aria-hidden','false');hint.textContent='A little note for you ♥';reset.hidden=false;reset.focus({preventScroll:true})});
+reset.addEventListener('click',()=>{card.classList.remove('open');seal.setAttribute('aria-expanded','false');seal.tabIndex=0;note.setAttribute('aria-hidden','true');hint.textContent='Click the heart seal to open';reset.hidden=true;seal.focus({preventScroll:true})});
+</script>
+</body>
+</html>
